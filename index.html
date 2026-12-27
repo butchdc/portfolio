@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f7f8f5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%231b2821'/%3E%3Cpath d='M10 10h10v20H10zm14 0h6v20h-6z' fill='%23e6d8ac'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=iphone18-frame">
+<link rel="stylesheet" href="style.css?v=framed-preview">
 <script src="routes.js" defer></script>
 </head>
 <body>
@@ -44,7 +44,7 @@
         <div class="iphone iphone--island">
           <div class="iphone-glass"><div class="iphone-screen"><img src="assets/cribudget.webp" srcset="assets/cribudget.webp 540w, assets/cribudget-large.webp 760w" sizes="(max-width: 700px) 230px, 256px" width="540" height="1174" decoding="async" alt="CriBudget monthly budget with assigned, spent, and available amounts by category."></div></div>
         </div>
-        <figcaption><a href="assets/cribudget-large.webp" aria-label="View larger CriBudget iPhone screenshot">View larger</a></figcaption>
+        <figcaption><a href="assets/cribudget-large.webp" data-cri data-screenshot-title="CriBudget monthly budget" aria-label="View larger CriBudget iPhone screenshot">View larger</a></figcaption>
       </figure>
     </article>
     <article class="feature documents" id="pocketdox">
@@ -60,7 +60,7 @@
         <div class="iphone">
           <div class="iphone-glass"><div class="iphone-screen"><img src="assets/pocketdox.webp" width="620" height="1348" loading="lazy" alt="PocketDox Library showing sample documents and the document count."></div></div>
         </div>
-        <figcaption><a href="assets/pocketdox.webp" aria-label="View larger PocketDox iPhone screenshot">View larger</a></figcaption>
+        <figcaption><a href="assets/pocketdox.webp" data-pocket data-screenshot-title="PocketDox library" aria-label="View larger PocketDox iPhone screenshot">View larger</a></figcaption>
       </figure>
     </article>
     <div class="earlier">
@@ -79,5 +79,15 @@
   <div><h2 id="contact-title">Let’s connect.</h2></div>
   <div class="contact-links"><a class="primary" href="https://www.linkedin.com/in/butch-dela-cruz">Connect on LinkedIn <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 12.5l9-9m-6 0h6v6"/></svg></a><a class="action" href="https://github.com/butchdc">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 12.5l9-9m-6 0h6v6"/></svg></a></div>
 </footer>
+<dialog class="screenshot-dialog" aria-labelledby="screenshot-title">
+  <div class="screenshot-toolbar">
+    <h2 id="screenshot-title"></h2>
+    <form method="dialog"><button autofocus type="submit">Close <span aria-hidden="true">×</span></button></form>
+  </div>
+  <div class="preview-stage">
+    <div class="preview-device iphone"><div class="iphone-glass"><div class="iphone-screen"><img class="screenshot-full" alt=""></div></div></div>
+  </div>
+</dialog>
+<script src="gallery.js?v=framed-preview" defer></script>
 </body>
 </html>
