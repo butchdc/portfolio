@@ -85,8 +85,8 @@ figcaption a{display:inline-flex;align-items:center;min-height:44px;padding-inli
   isolation:isolate;
 }
 .iphone{
-  --device-radius:2.15rem;
-  --screen-radius:1.65rem;
+  --device-radius:16.5% / 7.6%;
+  --screen-radius:15.4% / 7.1%;
   --rim-light:#939c98;
   --rim-dark:#3d4641;
   position:relative;
@@ -131,5 +131,5 @@ figcaption a{display:inline-flex;align-items:center;min-height:44px;padding-inli
 }
 @media(max-width:700px){
   .app-showcase{padding-top:1.65rem}
-  .iphone{width:min(100%,15.375rem);--device-radius:1.95rem;--screen-radius:1.50rem}
+  .iphone{width:min(100%,15.375rem)}
 }
