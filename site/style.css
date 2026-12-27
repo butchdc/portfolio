@@ -77,3 +77,59 @@ p{text-wrap:pretty}
 h2{text-wrap:balance}
 
 figcaption a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.5rem;font-size:.875rem;font-weight:650}
+
+/* The hardware is decorative. The source screenshots remain intact. */
+.app-showcase{
+  gap:.55rem;
+  padding:2rem .7rem 1rem;
+  isolation:isolate;
+}
+.iphone{
+  --device-radius:2.15rem;
+  --screen-radius:1.65rem;
+  --rim-light:#939c98;
+  --rim-dark:#3d4641;
+  position:relative;
+  width:min(100%,17rem);
+  padding:.45rem;
+  border:1px solid var(--rim-dark);
+  border-radius:var(--device-radius);
+  background:linear-gradient(120deg,var(--rim-light),var(--rim-dark) 36%,#66716a 75%,var(--rim-light));
+  box-shadow:0 1.15rem 1.5rem -.9rem #27332977,0 .2rem .35rem #2733293d,inset 0 0 0 1px #ffffff60;
+}
+.documents .iphone{--rim-light:#c3b39e;--rim-dark:#695e50}
+.iphone::before,.iphone::after{
+  content:"";
+  position:absolute;
+  width:3px;
+  border-radius:2px;
+  background:var(--rim-dark);
+  z-index:-1;
+}
+.iphone::before{left:-3px;top:17%;height:7%;box-shadow:0 2.75rem var(--rim-dark)}
+.iphone::after{right:-3px;top:24%;height:10%}
+.iphone-screen{
+  position:relative;
+  overflow:hidden;
+  border:1px solid #101210;
+  border-radius:var(--screen-radius);
+  background:#111311;
+  box-shadow:0 0 0 3px #111311;
+}
+.iphone-screen img{display:block;width:100%;max-width:none;height:auto;border:0;border-radius:0}
+.iphone--island .iphone-screen::after{
+  content:"";
+  position:absolute;
+  top:1.3%;
+  left:50%;
+  width:26%;
+  height:3.25%;
+  transform:translateX(-50%);
+  border-radius:999px;
+  background:#111311;
+  pointer-events:none;
+}
+@media(max-width:700px){
+  .app-showcase{padding-top:1.65rem}
+  .iphone{width:min(100%,15.375rem);--device-radius:1.95rem;--screen-radius:1.50rem}
+}
