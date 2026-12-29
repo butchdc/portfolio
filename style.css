@@ -161,3 +161,82 @@ body:has(.screenshot-dialog[open]){overflow:hidden}
 .preview-device{width:min(100%,460px);margin-inline:auto;isolation:isolate}
 .screenshot-toolbar{z-index:2}
 .screenshot-toolbar button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+/* Systems portfolio. The drawing starts from its complete, static state. */
+:root{--paper:#fcfdff;--ink:#151c2b;--quiet:#435168;--line:#d6e0ed;--green:#174586;--soft:#edf3fc}
+:focus-visible{outline-color:#245290}
+h1,h2,.feature h3{font-family:var(--sans);font-weight:750;letter-spacing:-.045em;line-height:1.06}
+.masthead{gap:.5rem 1.25rem}
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,.96fr);align-items:center;gap:clamp(1.5rem,4vw,3.5rem);padding:clamp(2.25rem,4.5vw,4.5rem) 0}
+.hero h1{font-size:clamp(3.05rem,7.1vw,6rem);margin:.55rem 0 .9rem;letter-spacing:-.075em;line-height:.99}
+.hero-role{font-weight:690;margin-bottom:.35rem}
+.hero .intro{font-size:1.05rem;max-width:42ch}
+.hero-links{display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:.35rem;color:var(--green)}
+.systems-figure{min-width:0}
+.systems-art{display:block;width:100%;height:auto}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.1rem 1.25rem;padding-top:1.2rem;margin-bottom:1.1rem}
+.section-head h2{margin:0;font-size:clamp(1.85rem,3.5vw,2.55rem)}
+#work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1rem}
+.section-head,.earlier{grid-column:1/-1}
+.feature{grid-template-columns:minmax(0,1fr) minmax(7.6rem,.81fr);border:1px solid #dce7f7;border-radius:.8rem;min-height:19rem;margin-bottom:0}
+.budget{background:#edf3fc}.documents{background:#f0f2fa;border-color:#e0e4f3}
+.feature-copy{padding:clamp(1.1rem,2.3vw,1.8rem);padding-right:0}
+.feature h3{font-size:clamp(1.75rem,3.25vw,2.55rem);margin:.4rem 0 .45rem}
+.feature .purpose{font-size:1.03rem;line-height:1.4}
+.feature .decision{font-size:.93rem}
+.feature .action{color:var(--green);font-size:.94rem;margin-top:.5rem}
+.feature figure,.documents figure{background:none}
+.feature .app-showcase{
+  background-image:radial-gradient(circle at 57% 45%,transparent 0 35px,#c4d4ec 36px,transparent 37px 59px,#c4d4ec 60px,transparent 61px 83px,#c4d4ec 84px,transparent 85px);
+  padding:1.25rem .65rem .55rem;
+}
+.feature figure .iphone{width:min(100%,10rem);--rim-light:#929caa;--rim-dark:#414e5f;transform:rotate(5deg)}
+.documents figure .iphone{transform:rotate(-5deg)}
+.feature figure img,.preview-device img{border:0;border-radius:0}
+.figcaption{color:var(--green)}
+.primary:hover{background:#102d56}
+.earlier{margin:1.65rem 0 3.6rem}
+.about h2,.closing h2{font-size:clamp(1.8rem,5vw,3.2rem)}
+.contact-links .action{color:var(--green)}
+.system-trace{stroke-dasharray:1;stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){
+ @keyframes draw-system-line{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ @keyframes show-system-label{from{opacity:.28}to{opacity:1}}
+ @keyframes show-system-node{from{opacity:0}to{opacity:1}}
+ .system-trace{animation:draw-system-line .42s cubic-bezier(.22,.7,.32,1) var(--delay,0s) both}
+ .trace-north,.trace-south{--delay:.04s}
+ .trace-support{--delay:.12s}
+ .trace-build{--delay:.34s}
+ .trace-deliver{--delay:.55s}
+ .system-label{animation:show-system-label .28s ease-out var(--delay) both}
+ .system-node{animation:show-system-node .16s ease-out var(--delay) both}
+ .label-support,.node-support{--delay:.44s}
+ .label-build,.node-build{--delay:.65s}
+ .label-deliver,.node-deliver{--delay:.87s}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .feature figure .iphone{transition:transform .18s ease-out}
+ .budget figure:hover .iphone{transform:translateY(-.28rem) rotate(5deg)}
+ .documents figure:hover .iphone{transform:translateY(-.28rem) rotate(-5deg)}
+}
+@media(max-width:900px){
+ #work{grid-template-columns:minmax(0,1fr);row-gap:1rem}
+ .section-head{margin-bottom:0}
+ .feature{grid-template-columns:minmax(0,1fr) minmax(8rem,.65fr)}
+ .earlier{margin-top:.4rem}
+}
+@media(max-width:700px){
+ .hero{grid-template-columns:minmax(0,1fr);gap:1.45rem;padding:2rem 0 1.8rem}
+ .hero h1{font-size:clamp(2.65rem,9vw,4.4rem);letter-spacing:-.063em}
+ .name-break{display:none}
+ .systems-figure{max-width:31rem}
+ .feature-copy{padding:1.1rem 0 1.1rem 1rem}
+ .feature figure .iphone{width:min(100%,8.6rem)}
+ .hero-links{margin-top:.3rem}
+}
+@media(max-width:380px){
+ .feature{grid-template-columns:minmax(0,1fr) minmax(6.5rem,.65fr)}
+ .feature .eyebrow{font-size:.74rem;letter-spacing:.04em}
+ .feature .app-showcase{padding-inline:.4rem}
+ .feature figcaption a{font-size:.76rem;padding-inline:.15rem}
+}
